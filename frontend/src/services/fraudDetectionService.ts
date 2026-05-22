@@ -40,11 +40,16 @@ export class FraudDetectionService {
         merchant_category: transactionData.merchantCategory,
       };
 
+      const apiToken = import.meta.env.VITE_API_TOKEN;
+      if (!apiToken) {
+        throw new Error('API token is not configured in the environment');
+      }
+
       const response = await fetch(this.apiUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': 'Bearer fake-jwt-token-demo-only',  // ✅ <-- Add this line
+          'Authorization': `Bearer ${apiToken}`,
           'X-Correlation-ID': 'demo-correlation-id',
         },
         body: JSON.stringify(formattedData),
