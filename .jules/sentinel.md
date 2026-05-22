@@ -1,0 +1,4 @@
+## 2025-05-22 - [Remove Hardcoded Secret]
+**Vulnerability:** Found a hardcoded JWT token `"fake-jwt-token-demo-only"` used directly in both the backend (`backend/api/routes/auth.py`, `backend/app/utils/security.py`) and the frontend (`frontend/src/services/fraudDetectionService.ts`).
+**Learning:** Hardcoded secrets in code pose a critical security risk because they expose sensitive authentication credentials directly into version control and the shipped code, which can be trivially extracted by an attacker. This completely undermines authentication.
+**Prevention:** Always load secrets dynamically at runtime from secure environment variables (e.g., `os.getenv` for backend or `import.meta.env` for Vite frontend). Do not leave hardcoded strings as fallbacks, as they can bypass the environment configuration requirement entirely.
